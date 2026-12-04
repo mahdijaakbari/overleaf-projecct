@@ -1,0 +1,432 @@
+
+\chapter{Hauptteil}
+\label{chap:4}
+
+
+% ==================================================
+% 4.1 Methodik
+% ==================================================
+
+\section{Methodik}
+\label{sec:methodik}
+
+
+% --------------------------------------------------
+% 4.1.1 Kriterienkatalog
+% --------------------------------------------------
+
+\subsection{Kriterienkatalog}
+\label{subsec:kriterienkatalog}
+
+Die Bewertungsgrundlage der Untersuchung bildet ein deduktiv hergeleiteter Kriterienkatalog, der unmittelbar aus den in Kapitel 3.2 herausgearbeiteten technischen Eigenschaften adversarialer Illusionen nach Zhang et al.~[1] entwickelt wurde. Da adversariale Illusionen ihre Wirkung nicht über isolierte Schwachstellen einzelner nachgelagerter Anwendungen entfalten, sondern die Architektur gemeinsamer Repräsentationsräume und kombinierte Angriffswege ausnutzen, muss ein geeignetes Sicherheitsrahmenwerk diese spezifischen Mechanismen erfassen können.
+
+Daraus ergeben sich drei zentrale Bewertungskriterien, die in Tabelle~\ref{tab:bewertungskriterien} systematisch zusammengefasst sind.
+
+
+% Tabelle: Bewertungskriterien
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{0.21\textwidth}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+
+        \toprule
+
+        \textbf{Kriterium} &
+        \textbf{Leitfrage für die Untersuchung} &
+        \textbf{Fachlicher Bezug zu Kapitel 3.2} \\
+
+        \midrule
+
+        \textbf{K1: Multi-Prong-Angriffe} &
+        Werden Multi-Prong-Angriffe berücksichtigt, bei denen mehrere Angriffsmöglichkeiten kombiniert werden? &
+        Abgeleitet aus den Bedrohungsmodellen nach Zhang et al. (insbesondere hybride Angriffe, die Ersatzmodelle mit API-Abfragen verknüpfen)~[1, S.~3013--3014]. \\
+
+        \midrule
+
+        \textbf{K2: Gemeinsame Einbettungsräume} &
+        Werden gemeinsame Einbettungsräume als mögliche Angriffsfläche betrachtet, über die verschiedene Modalitäten angegriffen werden können? &
+        Abgeleitet aus der aufgabenunabhängigen Ausrichtung im gemeinsamen Repräsentationsraum, wodurch ein kompromittierter Encoder verschiedene Modalitäten und nachgelagerte Aufgaben betrifft~[1, S.~3010--3013]. \\
+
+        \midrule
+
+        \textbf{K3: Schutz- und Gegenmaßnahmen} &
+        Werden Maßnahmen genannt, die solche Angriffe verhindern oder zumindest erschweren können? &
+        Abgeleitet aus der Analyse von Verteidigungsansätzen (Vorverarbeitung, Anomalieerkennung, zertifizierte Robustheit, adversariales Training) und deren Grenzen gegenüber angepassten Angriffen~[1, S.~3019--3022]. \\
+
+        \bottomrule
+
+    \end{tabularx}
+
+    \caption{Bewertungskriterien für die Dokumentenanalyse und Konzeption des Fragebogens}
+    \label{tab:bewertungskriterien}
+
+\end{table}
+
+
+Dieser Kriterienkatalog erfüllt eine doppelte methodische Funktion: In der qualitativen Dokumentenanalyse dient er als strukturiertes Analyseraster, anhand dessen jedes ausgewählte Dokument einheitlich auf seine inhaltliche Abdeckung geprüft wird. Gleichzeitig bildet er die inhaltliche Orientierung für die Konzeption des Fragebogens, indem die drei Dimensionen -- kombinierte Angriffswege, Verwundbarkeit gemeinsamer Einbettungsräume sowie Bekanntheit und Einsatz von Gegenmaßnahmen -- in zielgruppengerechte Befragungsitems übersetzt werden.
+
+
+% --------------------------------------------------
+% 4.1.2 Qualitative Dokumentenanalyse
+% --------------------------------------------------
+
+\subsection{Qualitative Dokumentenanalyse}
+\label{subsec:qualitative-dokumentenanalyse}
+
+Zur systematischen Analyse der ausgewählten Sicherheitsframeworks und Rechtstexte wurde eine kriteriengeleitete Dokumentenanalyse herangezogen. Dieses Verfahren erweist sich als besonders zielführend, da relevante Textstellen anhand fester Kategorien untersucht und miteinander verglichen werden können. Die drei Kriterien des Kriterienkatalogs (K1 bis K3) bilden dabei das Analyseraster.
+
+Die Auswahl basierte auf den Kriterien, unterschiedliche Ebenen der KI-Sicherheit abzudecken. Durch den Einbezug von vier verschiedenen Dokumententypen wird sichergestellt, dass sowohl technische als auch organisatorische und rechtliche Vorgaben betrachtet werden:
+
+\begin{enumerate}
+
+    \item \textbf{Angriffstechniken -- MITRE ATLAS (inkl. SAFE-AI)~[2]:}
+    Strukturierte Wissensbasis zu Taktiken, Techniken und Minderungsmaßnahmen bei Angriffen auf KI-gestützte Systeme.
+
+    \item \textbf{Risikomanagement -- NIST AI RMF 1.0~[3]:}
+    Branchenneutrales US-Rahmenwerk zur organisatorischen Steuerung von KI-Risiken über den gesamten Lebenszyklus.
+
+    \item \textbf{Anwendungsrisiken -- OWASP Top 10 for LLM Applications (2025)~[4]:}
+    Praxisorientierte Übersicht der kritischsten Sicherheitsrisiken bei LLM-basierten und multimodalen Anwendungen.
+
+    \item \textbf{Regulierung -- EU AI Act~[5]:}
+    Rechtsverbindliche europäische Verordnung (EU) 2024/1689 zur Festlegung harmonisierter Anforderungen an Sicherheit und Robustheit von KI-Systemen.
+
+\end{enumerate}
+
+Bei der Durchführung der Analyse wird jedes Dokument schrittweise auf die drei Kriterien K1 bis K3 geprüft. Dazu werden zunächst alle inhaltlich relevanten Abschnitte, Anforderungen oder Maßnahmen der jeweiligen Dokumente gesichtet und den entsprechenden Kriterien zugeordnet. Anschließend wird anhand der konkreten Textbelege bewertet, inwieweit die Anforderungen des jeweiligen Kriteriums erfüllt sind.
+
+Um die Abdeckung der drei Kriterien in den Dokumenten systematisch zu erfassen, kam ein dreistufiges Bewertungsschema zum Einsatz:
+
+\begin{enumerate}
+
+    \item \textbf{Abgedeckt:}
+    Eine Einstufung als \glqq abgedeckt\grqq{} erfolgte, sofern das Dokument das Kriterium explizit nennt oder so konkret beschreibt, dass es direkt auf adversariale Illusionen anwendbar ist.
+
+    \item \textbf{Teilweise abgedeckt:}
+    Eine Einstufung als \glqq teilweise abgedeckt\grqq{} erfolgte, sofern das Dokument nur allgemeine oder verwandte Konzepte enthält (etwa allgemeine Eingabemanipulationen), ohne die Besonderheiten adversarialer Illusionen vollständig zu erfassen.
+
+    \item \textbf{Nicht abgedeckt:}
+    Eine Einstufung als \glqq nicht abgedeckt\grqq{} erfolgte, sofern im Dokument keine inhaltlichen Anknüpfungspunkte für das jeweilige Kriterium vorhanden sind.
+
+\end{enumerate}
+
+Durch diese strukturierte Zuordnung von Textstellen und Bewertungsstufen wird eine einheitliche und nachvollziehbare Grundlage für den anschließenden Vergleich der vier Dokumente geschaffen.
+
+
+% --------------------------------------------------
+% 4.1.3 Aufbau und Durchführung der Umfrage
+% --------------------------------------------------
+
+\subsection{Aufbau und Durchführung der Umfrage}
+\label{subsec:aufbau-umfrage}
+
+Ergänzend zur Dokumentenanalyse wurde eine standardisierte Online-Umfrage konzipiert, um die praktische Relevanz multimodaler KI-Systeme, die Bekanntheit adversarialer Illusionen sowie den Einsatz von Sicherheitsframeworks und Schutzmaßnahmen empirisch zu erfassen. Als zentrales Einschlusskriterium wurde die Zugehörigkeit zu einer von zwei Zielgruppen definiert:
+
+\begin{enumerate}
+
+    \item \textbf{Berufstätige aus der IT- und Informationssicherheit:}
+    Hierzu zählen beispielsweise Chief Information Security Officers (CISO), Informationssicherheitsbeauftragte (ISB), Sicherheitsanalystinnen und -analysten sowie Personen aus angrenzenden IT-, Entwicklungs- oder Compliance-Bereichen.
+
+    \item \textbf{Studierende:}
+    Befragt wurden Studierende des Fachbereichs 08 der Hochschule Niederrhein (mit und ohne Nebenjob im IT- oder Sicherheitsbereich) als angehende Fach- und Führungskräfte.
+
+\end{enumerate}
+
+Der Aufbau des insgesamt 16 Fragen umfassenden Fragebogens gliedert sich inhaltlich in vier aufeinander aufbauende Themenblöcke:
+
+\begin{enumerate}
+
+    \item \textbf{Einordnung der Zielgruppe (Fragen 1 bis 4):}
+    Erfassung der aktuellen Tätigkeit beziehungsweise des Studienstatus, der bisherigen Erfahrung in IT oder Informationssicherheit sowie der Branche und Organisationsgröße.
+
+    \item \textbf{Nutzung multimodaler KI (Fragen 5 und 6):}
+    Erhebung, wie häufig multimodale KI-Systeme im Alltag genutzt werden und ob entsprechende Systeme zur automatisierten Analyse von Bildern, Audiodateien oder Dokumenten in der eigenen Organisation eingesetzt werden.
+
+    \item \textbf{Bekanntheit und Risikoeinschätzung adversarialer Illusionen (Fragen 7 bis 10):}
+    Abfrage allgemeiner KI-Angriffskonzepte (Prompt Injection, Adversarial Examples, Data Poisoning) sowie der spezifischen Bekanntheit adversarialer Illusionen. Um eine fundierte Risikobewertung unabhängig vom Vorwissen zu ermöglichen, wird nach Frage 8 eine kurze, allgemeinverständliche Erklärung des Angriffsmechanismus eingeblendet, bevor das allgemeine sowie das organisationsbezogene Risiko eingeschätzt werden.
+
+    \item \textbf{Frameworks, Schutzmaßnahmen und offene Einschätzungen (Fragen 11 bis 16):}
+    Prüfung der Bekanntheit und Nutzung etablierter Sicherheitsframeworks (darunter EU AI Act, OWASP Top 10 for LLM Applications, NIST AI RMF und MITRE ATLAS), der Einbindung von KI-Risiken in das Informationssicherheits-Managementsystem (ISMS) sowie der Einschätzung und praktischen Umsetzung konkreter Gegenmaßnahmen (unter anderem Vorverarbeitung/Komprimierung von Dateien, Anomalieerkennung, Begrenzung von API-Anfragen und Red-Teaming). Abschließend bieten zwei optionale Freitextfragen Raum für Hinweise zu bestehenden Schutzlücken und weitere Anmerkungen.
+
+\end{enumerate}
+
+Dabei wurde zwischen Studierenden ohne Organisationsbezug und Berufstätigen differenziert, indem bei organisationsspezifischen Fragen (etwa zur Unternehmensgröße, zum produktiven KI-Einsatz, zum ISMS oder zu im Betrieb eingesetzten Schutzmaßnahmen) jeweils die Antwortoption \glqq Nicht zutreffend\grqq{} beziehungsweise \glqq Ich bin derzeit nicht berufstätig\grqq{} integriert wurde. Auf diese Weise können beide Zielgruppen denselben Fragebogen durchlaufen, während organisationsbezogene Auswertungen sauber auf berufstätige Teilnehmende eingegrenzt werden können.
+
+Vor Beginn der eigentlichen Erhebung wurde ein Pretest durchgeführt, um die Verständlichkeit der Formulierungen, die Nachvollziehbarkeit der eingeblendeten Erklärung zu adversarialen Illusionen sowie die Bearbeitungsdauer von rund sechs Minuten zu überprüfen.
+
+Die Datenerhebung erfolgte über das Umfragetool SoSci Survey der Hochschule Niederrhein (\url{https://verwaltung.hs-niederrhein.de/sosci/ki-security-umfrage/}).
+
+Auf die Speicherung personenbezogener Daten wie Namen, E-Mail-Adressen oder IP-Adressen wurde bewusst verzichtet, weil eine vollständig anonyme und freiwillige Teilnahme gewährleistet werden sollte; zudem wurde zu Beginn der Befragung über die ausschließliche Auswertung im Rahmen der Hausarbeit und die anschließende Löschung der Daten informiert. Die Rekrutierung erfolgte gezielt über persönliche und berufliche Kontakte sowie über geeignete Kanäle des Fachbereichs 08 der Hochschule Niederrhein.
+
+
+% ==================================================
+% 4.2 Ergebnisse der Dokumentenanalyse
+% ==================================================
+
+\section{Ergebnisse der Dokumentenanalyse}
+\label{sec:ergebnisse-dokumentenanalyse}
+
+
+% --------------------------------------------------
+% 4.2.1 MITRE ATLAS
+% --------------------------------------------------
+
+\subsection{MITRE ATLAS}
+\label{subsec:analyse-mitre-atlas}
+
+% Inhalt für Abschnitt 4.2.1 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.2.2 NIST AI Risk Management Framework
+% --------------------------------------------------
+
+\subsection{NIST AI Risk Management Framework}
+\label{subsec:analyse-nist}
+
+% Inhalt für Abschnitt 4.2.2 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.2.3 OWASP Top 10 for LLM Applications
+% --------------------------------------------------
+
+\subsection{OWASP Top 10 for LLM Applications}
+\label{subsec:analyse-owasp}
+
+Im folgenden Abschnitt wird die Version 2025 der OWASP Top 10 for Large Language Model Applications~[4] systematisch anhand des in Kapitel 4.1.1 entwickelten Kriterienkatalogs evaluiert. Ziel dieser Untersuchung ist es, den Abdeckungsgrad des Dokuments hinsichtlich spezifischer Bedrohungsszenarien und Schutzmechanismen für adversariale Illusionen zu bestimmen. Hierzu wird das Dokument gezielt auf relevante Risikokategorien durchsucht und jedes Kriterium auf Basis expliziter Textbelege als abgedeckt, teilweise abgedeckt oder nicht abgedeckt eingestuft.
+
+
+% Kriterium K1
+
+\subsubsection*{Kriterium K1: Berücksichtigung von Multi-Prong-Angriffen}
+
+Hinsichtlich des Kriteriums K1 (Multi-Prong-Angriffe) lässt sich lediglich eine teilweise Abdeckung feststellen. Zwar thematisiert das Dokument unter dem Punkt LLM01:2025 Prompt Injection mehrteilige und kombinierte Eingabestrategien~[4, S.~3--6], jedoch wird die für adversariale Illusionen typische Kombination aus lokal trainierten Ersatzmodellen (Surrogate Models) und gezielten abfragebasierten Optimierungen (Query-based Attacks) gegen produktive Programmierschnittstellen (APIs) nicht als gemeinsames Bedrohungsmodell berücksichtigt.
+
+Im Detail beschreibt OWASP in LLM01:2025 unter Example Attack Scenarios das sogenannte Payload Splitting (Scenario \#6)~[4, S.~5]. Dabei zerlegt ein Angreifer schädliche Anweisungen in mehrere scheinbar harmlose Einzelteile (beispielsweise innerhalb eines Lebenslaufs), die erst beim Zusammenführen durch das Sprachmodell ihre eigentliche Wirkung entfalten~[4, S.~5].
+
+Darüber hinaus nennt Scenario \#7 (Multimodal Injection) die Kombination aus manipulierten Bildinhalten und begleitenden harmlosen Texteingaben, die gemeinsam vom Modell verarbeitet werden~[4, S.~5--6].
+
+Auch unter LLM10:2025 Unbounded Consumption wird zwar das Ausspähen von Modellen über gezielte API-Abfragen (Model Extraction via API) erwähnt~[4, S.~35--36], dies bezieht sich jedoch auf den Diebstahl geistigen Eigentums und nicht auf das Optimieren von Täuschungseingaben.
+
+Ein mehrstufiges Vorgehen nach Zhang et al., bei dem zunächst ein lokal verfügbares Ersatzmodell für die Angriffsvorbereitung genutzt und das Ergebnis anschließend über gezielte API-Abfragen auf ein unbekanntes Zielmodell übertragen wird~[1, S.~3013--3014], wird im Leitfaden nicht beschrieben.
+
+
+% Kriterium K2
+
+\subsubsection*{Kriterium K2: Gemeinsame Einbettungsräume als Angriffsfläche}
+
+Auch für das Kriterium K2 (Gemeinsame Einbettungsräume als Angriffsfläche) ergibt sich eine teilweise Abdeckung. Das Dokument greift zwar sowohl multimodale Eingaben als auch Schwachstellen von Vektoren und Embeddings auf~[4, S.~4, 29--30], betrachtet gemeinsame Einbettungsräume (Common Embedding Spaces) jedoch nicht als zentrale, aufgabenunabhängige Angriffsfläche.
+
+Dies lässt sich an zwei getrennten Risikokategorien belegen: Zum einen weist LLM01:2025 Prompt Injection darauf hin, dass multimodale KI-Systeme neue Angriffsflächen eröffnen und anfällig für neuartige modalitätsübergreifende Angriffe (Cross-Modal Attacks) sind, bei denen versteckte Befehle in Bildern eingebettet werden~[4, S.~4].
+
+Zum anderen widmet die Version 2025 mit LLM08:2025 Vector and Embedding Weaknesses erstmals ein eigenes Kapitel den Schwachstellen bei der Erzeugung, Speicherung und Abfrage von Embeddings~[4, S.~1, 29--31]. Der Schwerpunkt von LLM08:2025 liegt allerdings auf sogenannten Retrieval-Augmented-Generation-(RAG-)Systemen, bei denen externe Wissensdatenbanken an ein Sprachmodell angebunden werden~[4, S.~29].
+
+Als Hauptrisiken nennt OWASP dort unbefugte Zugriffe auf Vektordatenbanken, das Einschleusen manipulierter Daten (Data Poisoning) sowie Embedding Inversion Attacks, mit denen Angreifer aus gespeicherten Zahlenvektoren wieder die ursprünglichen vertraulichen Texte rekonstruieren können~[4, S.~29--30]. Auch in LLM04: Data and Model Poisoning wird die Manipulation von Embeddings lediglich im Kontext vergifteter Trainings- oder Datenbankinhalte betrachtet~[4, S.~16].
+
+Dass ein gemeinsamer Einbettungsraum (etwa bei multimodalen Basismodellen wie CLIP oder ImageBind) selbst als gemeinsame Schnittstelle zur Laufzeit angegriffen werden kann, sodass eine einzige veränderte Bild- oder Audiodatei gleichzeitig alle darauf aufbauenden nachgelagerten Anwendungen (Downstream Tasks) in die Irre führt~[1, S.~3010--3013], wird nicht erfasst.
+
+
+% Kriterium K3
+
+\subsubsection*{Kriterium K3: Nennung konkreter Schutz- und Gegenmaßnahmen}
+
+Bezüglich des Kriteriums K3 (Schutz- und Gegenmaßnahmen) lässt sich ebenfalls eine teilweise Abdeckung nachweisen. Das Dokument führt zwar umfangreiche allgemeine Sicherheitsmaßnahmen auf Anwendungsebene auf~[4, S.~4--5, 30], benennt jedoch keine spezifischen Abwehrmechanismen auf Ebene multimodaler Einbettungsräume.
+
+Unter LLM01:2025 empfiehlt OWASP unter Prevention and Mitigation Strategies unter anderem eine klare Begrenzung des Modellverhaltens über Systemanweisungen (Constrain model behavior), eine konsequente Eingabe- und Ausgabefilterung (Implement input and output filtering), die Beschränkung von Systemrechten auf das notwendige Minimum (Enforce privilege control and least privilege access), menschliche Kontrollschritte bei kritischen Aktionen (Require human approval for high-risk actions) sowie regelmäßige Sicherheitstests durch simulierte Angriffe (Conduct adversarial testing and attack simulations)~[4, S.~4--5].
+
+Ergänzend sieht LLM08:2025 feingranulare Zugriffskontrollen für Vektordatenbanken (Permission and access control), die Überprüfung von Datenquellen (Data validation \& source authentication) sowie eine lückenlose Protokollierung von Datenbankabfragen (Monitoring and Logging) vor~[4, S.~30]. Zudem werden in LLM03:2025 und LLM04:2025 Anomalieerkennung und Tests auf adversariale Robustheit im Kontext der Lieferkette beziehungsweise von Trainingsdaten erwähnt~[4, S.~13, 17].
+
+Gleichzeitig räumt OWASP in LLM01:2025 ausdrücklich ein, dass modalitätsübergreifende Angriffe mit bestehenden Techniken schwer zu erkennen und abzuwehren sind und robuste multimodale Verteidigungsstrategien noch Gegenstand der Forschung darstellen~[4, S.~4].
+
+Konkrete technische Gegenmaßnahmen auf Ebene der Eingabe- und Merkmalsdarstellung -- wie etwa die Vorverarbeitung von Bild- oder Audiodateien (z.\,B. Kompression oder Rauschunterdrückung), eine Anomalieerkennung direkt im Einbettungsraum oder mathematisch abgesicherte Robustheitsverfahren (Certified Robustness)~[1, S.~3019--3022] -- werden im Leitfaden nicht genannt.
+
+
+% Zwischenfazit OWASP
+
+\subsubsection*{Zusammenfassendes Zwischenfazit und Übersicht für Kapitel 4.2.6}
+
+Zusammenfassend zeigt die Auswertung, dass die OWASP Top 10 for Large Language Model Applications (Version 2025) einen starken Fokus auf anwendungsnahe Eingabemanipulationen und RAG-Systeme legen, während die spezifischen Bedrohungsmechanismen gemeinsamer multimodaler Einbettungsräume nur am Rande behandelt werden~[4, S.~4--6, 29--30].
+
+Tabelle~\ref{tab:owasp-bewertung} fasst die Ergebnisse der Kriterienprüfung sowie die zugehörigen Textbelege zur Weitergabe für Kapitel 4.2.6 abschließend zusammen.
+
+
+% Tabelle: Bewertung der OWASP Top 10
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\tabcolsep}{4pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{0.18\textwidth}
+        >{\raggedright\arraybackslash}p{0.17\textwidth}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+
+        \toprule
+
+        \textbf{Kriterium} &
+        \textbf{Einstufung} &
+        \textbf{Textbelege im Dokument (IEEE)} &
+        \textbf{Zentrale Begründung} \\
+
+        \midrule
+
+        \textbf{K1: Multi-Prong-Angriffe} &
+        Teilweise abgedeckt &
+        LLM01:2025, Scenario \#6 (Payload Splitting)~[4, S.~5] und Scenario \#7 (Multimodal Injection)~[4, S.~5--6]; LLM10:2025 (Model Extraction via API)~[4, S.~35--36] &
+        Mehrteilige Eingaben und API-Ausspähung werden erwähnt, jedoch keine Kombination aus Ersatzmodellen und API-Abfragen zur Angriffsoptimierung. \\
+
+        \midrule
+
+        \textbf{K2: Gemeinsame Einbettungsräume} &
+        Teilweise abgedeckt &
+        LLM01:2025 (Cross-Modal Attacks)~[4, S.~4]; LLM08:2025 (Vector and Embedding Weaknesses)~[4, S.~29--30]; LLM04:2025~[4, S.~16] &
+        Multimodale Eingaben und RAG-Embeddings werden getrennt betrachtet, nicht aber gemeinsame Repräsentationsräume als übergreifende Angriffsfläche. \\
+
+        \midrule
+
+        \textbf{K3: Schutz- und Gegenmaßnahmen} &
+        Teilweise abgedeckt &
+        LLM01:2025 (Prevention and Mitigation Strategies)~[4, S.~4--5]; LLM08:2025 (Prevention and Mitigation Strategies)~[4, S.~30]; LLM03:2025~[4, S.~13] &
+        Allgemeine Maßnahmen (Input/Output Filtering, Least Privilege, Adversarial Testing) vorhanden, aber keine Abwehr auf Ebene multimodaler Embeddings. \\
+
+        \bottomrule
+
+    \end{tabularx}
+
+    \caption{Bewertung der OWASP Top 10 for LLM Applications (2025) anhand des Kriterienkatalogs}
+    \label{tab:owasp-bewertung}
+
+\end{table}
+
+
+% --------------------------------------------------
+% 4.2.4 EU AI Act
+% --------------------------------------------------
+
+\subsection{EU AI Act}
+\label{subsec:analyse-eu-ai-act}
+
+% Inhalt für Abschnitt 4.2.4 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.2.5 Praxisleitfäden und Sicherheitsberichte
+% --------------------------------------------------
+
+\subsection{Praxisleitfäden und Sicherheitsberichte}
+\label{subsec:praxisleitfaeden}
+
+% Inhalt für Abschnitt 4.2.5 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.2.6 Zusammenfassende Bewertung
+% --------------------------------------------------
+
+\subsection{Zusammenfassende Bewertung}
+\label{subsec:zusammenfassende-bewertung}
+
+% Inhalt für Abschnitt 4.2.6 hier einfügen.
+
+
+% ==================================================
+% 4.3 Ergebnisse der Umfrage
+% ==================================================
+
+\section{Ergebnisse der Umfrage}
+\label{sec:ergebnisse-umfrage}
+
+
+% --------------------------------------------------
+% 4.3.1 Zusammensetzung der Stichprobe
+% --------------------------------------------------
+
+\subsection{Zusammensetzung der Stichprobe}
+\label{subsec:stichprobe}
+
+% Inhalt für Abschnitt 4.3.1 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.3.2 Bekanntheit und Einschätzung des Risikos
+% --------------------------------------------------
+
+\subsection{Bekanntheit und Einschätzung des Risikos}
+\label{subsec:risikoeinschaetzung}
+
+% Inhalt für Abschnitt 4.3.2 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.3.3 Frameworks und Schutzmaßnahmen
+% --------------------------------------------------
+
+\subsection{Bekannte und eingesetzte Frameworks und Schutzmaßnahmen}
+\label{subsec:frameworks-schutzmassnahmen}
+
+% Inhalt für Abschnitt 4.3.3 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.3.4 Vergleich der Zielgruppen
+% --------------------------------------------------
+
+\subsection{Vergleich zwischen Studierenden und Berufstätigen}
+\label{subsec:vergleich-zielgruppen}
+
+% Inhalt für Abschnitt 4.3.4 hier einfügen.
+
+
+% ==================================================
+% 4.4 Diskussion
+% ==================================================
+
+\section{Diskussion}
+\label{sec:diskussion}
+
+
+% --------------------------------------------------
+% 4.4.1 Abgleich von Frameworks und Praxis
+% --------------------------------------------------
+
+\subsection{Abgleich von Frameworks und Praxis}
+\label{subsec:abgleich-frameworks-praxis}
+
+% Inhalt für Abschnitt 4.4.1 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.4.2 Handlungsempfehlungen
+% --------------------------------------------------
+
+\subsection{Handlungsempfehlungen}
+\label{subsec:handlungsempfehlungen}
+
+% Inhalt für Abschnitt 4.4.2 hier einfügen.
+
+
+% --------------------------------------------------
+% 4.4.3 Grenzen der Arbeit
+% --------------------------------------------------
+
+\subsection{Grenzen der Arbeit}
+\label{subsec:grenzen-der-arbeit}
+
+% Inhalt für Abschnitt 4.4.3 hier einfügen.
